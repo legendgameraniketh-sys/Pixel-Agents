@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Agents</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="cv"></canvas>
+
+      <!-- top-left: plan usage + zoom -->
+      <div class="hud hud-tl">
+        <div class="usage-row">
+          <div id="usage" class="usage" title="Your Claude plan usage">
+            <span class="heart">♥</span>
+            <div class="bars">
+              <div class="bar"><i id="bar-5h"></i><span id="lbl-5h">5h –</span></div>
+              <div class="bar"><i id="bar-wk"></i><span id="lbl-wk">week –</span></div>
+            </div>
+          </div>
+        </div>
+        <div id="limits" class="limits"></div>
+        <button id="zoom-in" class="icon" title="Zoom in">+</button>
+        <button id="zoom-out" class="icon" title="Zoom out">−</button>
+      </div>
+
+      <!-- top-right: your agents -->
+      <div id="roster" class="hud hud-tr"></div>
+
+      <!-- bottom-left: hire agents -->
+      <div class="hud hud-bl">
+        <div id="picker" class="picker" hidden></div>
+        <div id="settings" class="settings" hidden>
+          <h4>New agents start with</h4>
+          <label>Folder<input id="set-cwd" spellcheck="false"></label>
+          <label>Permissions<select id="set-mode"></select></label>
+          <p class="note" id="set-note"></p>
+        </div>
+        <div id="projects" class="settings projects" hidden>
+          <h4>Team projects</h4>
+          <p class="note">Several AIs build one project together in one folder. They take turns and leave notes in PROGRESS.md.
+            When one AI runs out of usage, the next one in the order takes over (hired automatically if needed).</p>
+          <div id="proj-list"></div>
+          <div class="proj-new">
+            <input id="proj-name" placeholder="New project name, e.g. todo app" maxlength="40" spellcheck="false">
+            <button id="proj-create" class="tb small">Create</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button id="hire" class="tb primary" title="Add an agent">+</button>
+          <button id="hire-pick" class="tb primary narrow" title="Choose a character">▴</button>
+          <button id="projects-btn" class="tb" title="Team projects: several AIs on one project">▣ Projects</button>
+          <button id="settings-btn" class="tb" title="Settings">⚙ Settings</button>
+        </div>
+      </div>
+
+      <div id="empty-hint" class="empty-hint" hidden>
+        <b>Your office is empty</b>
+        <span>Press <kbd>+</kbd> to add an agent, or <kbd>▴</kbd> to pick a character.</span>
+      </div>
+      <div id="toast"></div>
+    </main>
+
+    <!-- right: terminal-style chat with the selected agent -->
+    <aside id="chat" hidden>
+      <div class="chat-head">
+        <span id="chat-avatar" class="chat-avatar"></span>
+        <div class="who">
+          <div><b id="chat-name"></b> <span id="chat-status" class="pill"></span></div>
+          <div id="chat-sub" class="sub"></div>
+        </div>
+        <button class="hbtn" id="chat-rename" title="Rename">✎</button>
+        <button class="hbtn" id="chat-clear" title="New conversation (/clear)">⟲</button>
+        <button class="hbtn danger" id="chat-dismiss" title="Dismiss this agent">⏏</button>
+        <button class="hbtn" id="chat-close" title="Hide chat">›</button>
+      </div>
+      <div id="chat-log" class="chat-log"></div>
+      <div id="chat-working" class="working" hidden></div>
+      <div class="chat-input">
+        <span class="caret">›</span>
+        <textarea id="chat-text" rows="1" spellcheck="false"></textarea>
+      </div>
+      <div class="chat-status">
+        <button id="mode-btn" class="mode" title="Permission mode (Shift+Tab to cycle)"></button>
+        <button id="model-btn" class="model" title="Model: Sonnet and Haiku use your plan limits more slowly than Opus. Click to change."></button>
+        <button id="light-btn" class="light" title="Setup sent with every message. Click to change."></button>
+        <button id="effort-btn" class="effort" title="Effort: how much the model thinks before answering. Click to change."></button>
+        <button id="cwd-btn" class="cwd" title="Change working folder"></button>
+        <select id="proj-sel" class="proj-sel" title="Team project: work together with other AIs on one folder"></select>
+        <span id="chat-tokens" class="tokens"></span>
+      </div>
+    </aside>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="office.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

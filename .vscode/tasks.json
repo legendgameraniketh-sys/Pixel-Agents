@@ -1,0 +1,17 @@
+{
+  // Starts the Pixel Agents office when this folder is opened in VS Code.
+  // It runs on the Claude Code login of whoever opens it (the VS Code extension or the claude CLI).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Pixel Agents: start office",
+      "type": "shell",
+      "command": "node",
+      "args": ["server/index.js", "--open"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "runOptions": { "runOn": "folderOpen", "instanceLimit": 1 },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": false, "clear": true }
+    }
+  ]
+}

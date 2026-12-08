@@ -1,0 +1,15 @@
+{
+  "name": "pixel-agents-office",
+  "version": "0.1.0",
+  "description": "A pixel-art office where AI coding agents (Claude, ChatGPT/Codex, Gemini/Antigravity, GitHub Copilot) work at desks, share projects and take over from each other.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js --open",
+    "serve": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
